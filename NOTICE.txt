@@ -1,0 +1,49 @@
+Quadravox QV306Mx-TTS add-on for NVDA
+NOTICE
+
+1. The voice: Quadravox Inc.
+   The diphone dictionary in this add-on, data/dicodiph.sig, is the original
+   file that Quadravox Inc. (Richardson, Texas) shipped with their
+   QV306Mx-TTS text-to-speech software and recorded into the QV306M4-TTS /
+   QV306M1-TTS modules. The recordings, the phoneme set, the dictionary and
+   the concatenation method are Quadravox's work and remain their copyright.
+   No licence was granted with the file: Quadravox offered their software as a
+   free download from www.quadravox.com at the time, and the company no longer
+   trades. The file is redistributed here unmodified, with credit, so that the
+   engine can be reproduced; it is not placed under the licence of the code
+   around it.
+
+2. The synthesis method: Quadravox Inc.
+   Diphone concatenation with silence inserted where a pair was never
+   recorded, as described in Quadravox's white paper "Quadravox Text-to-Speech
+   Synthesis" (2001). The offset and length table for the 1,849 phoneme pairs
+   was recovered from the tables built inside Quadravox's concatenate.exe, and
+   the 43 two-letter phoneme codes from diphones.exe.
+
+3. Text to phoneme: Tom Jennings, after John Wasser and the NRL
+   The 711 letter-to-sound rules and the exception dictionary in
+   data/rules.json were extracted from T2A.EXE, the text-to-allophone program
+   that Quadravox modified and shipped with their package. That program is
+   Tom Jennings' "t2a" (1999), a revision of John Wasser's PHONEME (1985),
+   which follows "Automatic Translation of English Text to Phonetics by Means
+   of Letter-to-Sound Rules" by H. Elovitz, R. Johnson, A. McHugh and J. Shore
+   (Naval Research Laboratory). Tom Jennings released his code as public
+   domain and makes no copyright claims on it. The matching algorithm in
+   lts.py is a reimplementation of his.
+
+4. The archive
+   The original Quadravox package (quodravox.exe, qvdiph.exe) was obtained
+   from DataJake's braille screen archive of old software synthesisers:
+   https://datajake.braillescreen.net/TTS/OldSoftwareSynths/
+   That archive is the only reason this voice still exists in a runnable form.
+
+5. The code in this add-on
+   lts.py, engine.py and the NVDA synth driver were written for this add-on.
+   They contain no Quadravox code; they reimplement the behaviour described
+   above from the vendor's own data files and binaries.
+
+6. What is not claimed
+   This add-on was not tested inside NVDA. The engine was tested by rendering
+   audio to wav files outside NVDA. The manifest field
+   lastTestedNVDAVersion is a placeholder set to the minimum supported
+   version, not a record of testing.

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quadravox QV306Mx-TTS</title>
+</head>
+<body>
+<h1>Quadravox QV306Mx-TTS for NVDA</h1>
+
+<p>This add-on brings back the voice of the Quadravox QV306Mx-TTS, a diphone
+speech synthesiser from 2001. It speaks English only, it has no prosody, and it
+sounds exactly as mechanical as a 2001 chip voice should.</p>
+
+<h2>History</h2>
+
+<p>Quadravox Inc. of Richardson, Texas made small RS232 sound modules built
+around ISD ChipCorder chips. In 2001 they released the QV306M4-TTS and
+QV306M1-TTS: modules that speak, controlled by a two wire serial link. Because
+a ChipCorder can only play back stored recordings, one after another, with no
+modification at all, the only synthesis method available was diphone
+concatenation. Quadravox recorded about 1,600 English diphones, kept 1,200 of
+them to fit the chip's addressing, and shipped them as a dictionary file
+called <code>dicodiph.sig</code>, together with a Windows program
+(<code>qvdiphones.exe</code>) that turned typed text into a phoneme string and
+then into a wav file.</p>
+
+<p>That dictionary is the voice in this add-on. The synthesis method is the
+same one the module uses: look up the recorded waveform for each pair of
+adjacent phonemes and glue them together. Nothing is resynthesised, so nothing
+is invented: every sample you hear is Quadravox's own recording.</p>
+
+<h2>How it sounds</h2>
+
+<p>Flat. There is no pitch movement, no stress, no rhythm beyond the pauses
+that the letter-to-sound rules insert, and no way to change the pitch without
+changing the speed as well, because the recordings cannot be modified. Quadravox
+said the same thing about their own product: "a very robotic voice, that we
+think is nevertheless highly intelligible". That is the point of it.</p>
+
+<p>Some phoneme pairs were never recorded. Quadravox handled that by putting a
+short silence between the two phonemes, and this add-on does the same, so a few
+transitions have an audible gap. Again, that is the original behaviour.</p>
+
+<h2>Settings</h2>
+
+<ul>
+<li><strong>Rate</strong> changes playback speed by resampling. Rate 50 is the
+speed of the original hardware. Because the diphones are fixed recordings,
+faster also means higher pitched, like a tape played fast.</li>
+<li><strong>Volume</strong> is a plain gain applied to the samples.</li>
+<li>There is no pitch setting, for the reason above.</li>
+</ul>
+
+<h2>How this was made</h2>
+
+<p>The add-on is a clean reimplementation, not a wrapper around Quadravox's
+programs (those are 16 and 32 bit Windows binaries and cannot run inside NVDA).</p>
+
+<ul>
+<li>The diphone dictionary <code>dicodiph.sig</code> is Quadravox's original
+file: 3.8 MB of 16 bit big-endian samples at 11,025 Hz.</li>
+<li>The table that says where each of the 1,849 possible phoneme pairs lives in
+that file was recovered from the offset and length tables inside Quadravox's own
+<code>concatenate.exe</code>. 1,199 pairs are recorded.</li>
+<li>The 43 phoneme codes were read out of <code>diphones.exe</code> and match
+the list in Quadravox's published white paper.</li>
+<li>Text to phoneme uses the 711 letter-to-sound rules and the exception
+dictionary extracted from Quadravox's <code>T2A.EXE</code>, run through Tom
+Jennings' matching algorithm. Quadravox's copy is a modified version of
+Jennings' public domain <code>t2a</code>, which in turn descends from John
+Wasser's PHONEME (1985) and the Naval Research Laboratory letter-to-sound
+rules.</li>
+</ul>
+
+<p>Checks: "hello" comes out as <code>_# _H EH _L OW _#</code>, which is the
+example printed in Quadravox's own help file, and words from their exception
+dictionary come out as stored in their binary.</p>
+
+<h2>Not tested in NVDA</h2>
+
+<p>This add-on has not been loaded into NVDA. It was written against the
+NVDA 2023.1 synthesiser API and the engine underneath was tested outside NVDA
+by rendering the same audio to wav files. The manifest's
+<code>lastTestedNVDAVersion</code> is set to the minimum version as a
+placeholder, not as a claim that it was run there. If it misbehaves, the log
+will say so.</p>
+
+<h2>Credits</h2>
+
+<p>See NOTICE.txt in the add-on for the full list. In short: the voice and the
+synthesis method are Quadravox Inc.'s; the letter-to-sound rules are Tom
+Jennings' public domain <code>t2a</code>, after John Wasser; the original
+software package was preserved by DataJake's braille screen archive.</p>
+
+</body>
+</html>
